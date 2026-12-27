@@ -1,8 +1,6 @@
 # Auth Interface Design
 
-[简体中文](README.md) · **English**
-
-A design guide and offline prototype for sign-in, registration, additional verification and account recovery. Walk through each step to review back navigation, validation errors, alternate methods and keyboard focus before connecting an identity provider.
+This offline prototype covers sign-in, registration, additional verification, and account recovery. Use it to check how the interface responds to errors, where keyboard focus moves, and how a user can return to a previous step or choose another method.
 
 [Prototype](assets/index.html) · [Visual system](references/visual-system.md) · [Flow patterns](references/flow-patterns.md) · [Integration contract](references/integration.md) · [Review checklist](references/review-checklist.md)
 
@@ -19,11 +17,11 @@ Open `assets/index.html` in a modern browser. All resources live in [assets/](as
 
 | Flow | Try this | Expected behavior |
 | --- | --- | --- |
-| Sign-in | Enter `demo@example.test` → Continue → enter a fictional password → Sign in | Additional verification accepts a six-digit text value, including pasted codes with leading zeros. |
-| Registration | Create account → enter different passwords → Preview verification | An error appears and focus moves to confirmation. Matching values lead to Verify email. |
-| Recovery | Enter password → Forgot password? → Preview code step → Preview reset | A sample code leads to a new password and confirmation. Cancel returns to sign-in. |
-| Passkey | Other methods → Preview passkey → Preview prompt | A dialog explains the simulated prompt. Close it to try another method. |
-| External provider | Continue with provider → Preview callback | A simulated callback reaches completion without leaving the page. |
+| Sign-in | Enter `demo@example.test`, select **Continue**, enter a fictional password, and select **Sign in**. | Additional verification accepts a six-digit text value, including pasted codes with leading zeros. |
+| Registration | Select **Create account**, enter different passwords, and select **Preview verification**. | An error appears and focus moves to confirmation. Matching values lead to Verify email. |
+| Recovery | On the password screen, select **Forgot password?**, then **Preview code step** and **Preview reset**. | A sample code leads to a new password and confirmation. Cancel returns to sign-in. |
+| Passkey | Under **Other methods**, choose **Preview passkey**, then **Preview prompt**. | A dialog explains the simulated prompt. Close it to try another method. |
+| External provider | Choose **Continue with provider**, then **Preview callback**. | A simulated callback reaches completion without leaving the page. |
 
 The registration screen includes a placeholder policy dialog. **Resend code (preview)** displays a status message. **Preview finished** ends the demonstration. [preview.js](assets/preview.js) resets the form and rebuilds its fields between steps.
 
