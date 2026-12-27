@@ -1,46 +1,62 @@
 # 身份验证界面设计
 
-简体中文 · [English](README.en.md)
+**简体中文** · [English](README.en.md)
 
-面向现代网站的响应式认证界面设计，覆盖登录、注册、身份验证和账户恢复。提供布局规范、交互状态、无障碍检查及离线 HTML/CSS/JavaScript 示例；只负责界面和流程参考，不执行真实认证。
+面向网站登录、注册、二次验证与账户恢复的界面设计指南。通过一套离线原型，可以检查从填写邮箱到完成验证的每一步，包括返回路径、输入错误、替代验证方式和键盘焦点。
 
-## 功能
+[原型入口](assets/index.html) · [视觉规范](references/visual-system.md) · [流程设计](references/flow-patterns.md) · [身份服务接入](references/integration.md) · [验收清单](references/review-checklist.md)
 
-- 桌面双栏布局及移动端适配、一致的卡片与表单尺寸、可回退为实色的通透材质、响应式间距及克制的动效。
-- 分步邮箱密码登录、注册、邮件验证、密码找回、动态验证器、通行密钥、受支持的第三方登录、协议确认与敏感操作二次验证。
-- 持久可见的标签、键盘导航、原生弹窗、明确的错误和加载状态、支持粘贴及自动填充的验证码、减少动效、透明度回退、缩放及窄屏设计指导。
-- 给宿主现有身份验证 SDK/API 提供集成契约，不创建第二套或取代现有身份验证系统。
+> **仅用于界面预览。** 请使用虚构邮箱、密码和验证码。示例不会发信、调用设备凭证、创建账户或签发会话。不要把预览页直接部署为登录入口。
 
-## 安装与使用
+## 打开原型
 
-克隆 https://github.com/auraliushale-rgb/auth-interface-design 或下载 GitHub ZIP。将仓库内容放到 Agent 支持的技能目录下名为 `auth-interface-design` 的文件夹，使 Agent 能读取 `auth-interface-design/SKILL.md`。部分平台支持直接导入此文件夹，请遵循对应平台的安装说明。
+```sh
+git clone https://github.com/matin-lauds/auth-interface-design.git
+cd auth-interface-design
+```
 
-例如向 Agent 提出：
+用现代浏览器打开 `assets/index.html`。所有资源都在 [assets/](assets/) 下，无需安装依赖或启动服务器。示例界面为英文，下表沿用页面上的按钮和标题。
 
-> 使用 auth-interface-design 改进我们的登录、注册和验证界面。先检查现有设计变量、身份提供商能力与会话接口。保持品牌和后端不变，增加响应式布局及无障碍加载、错误状态，再验证真实支持的认证流程。
+| 想检查的流程 | 操作路径 | 预期结果 |
+| --- | --- | --- |
+| 分步登录 | 输入 `demo@example.test` → Continue → 输入虚构密码 → Sign in | 进入 Additional verification。六位数字输入框允许粘贴和前导零。 |
+| 注册 | Create account → 填写两次不同的新密码 → Preview verification | 显示不匹配提示，焦点移至确认框。改为一致后进入 Verify email。 |
+| 密码恢复 | Enter password → Forgot password? → Preview code step → Preview reset | 输入示例验证码后出现新密码与确认框。取消可返回登录入口。 |
+| 通行密钥 | Other methods → Preview passkey → Preview prompt | 弹出说明对话框。关闭后可以改选其他方式。 |
+| 外部身份提供商 | Continue with provider → Preview callback | 模拟回调完成画面，全程停留在本地。 |
 
-从 `SKILL.md` 开始，按需阅读参考资料。
+在注册页还可以检查条款弹窗。验证码页的 **Resend code (preview)** 只显示反馈。**Preview finished** 表示界面演示结束。切换步骤时，[preview.js](assets/preview.js) 会清空并重建字段。
 
-## 界面预览
+## 从原型到应用
 
-用现代浏览器打开 `assets/index.html`。无需构建、服务器、依赖或网络。虚构界面演示分步表单、身份验证方式选择、原生弹窗、密码显示及错误反馈。请仅输入虚构测试内容。示例不发送请求、不保存内容、不能生成登录会话；画面中的“完成”不代表真实认证。不得将该示例直接作为正常登录页面上线。
+### 视觉与输入
 
-示例 CSS 使用浅色主题，只是参考而非强制规范：颜色变量、标签、第三方标志、政策及插图应替换为宿主自己的资源；仅在宿主已有深色主题时支持深色主题。所有真实操作须使用宿主的身份验证 SDK 与安全机制。
+- [auth.css](assets/auth.css) 通过 `--canvas`、`--surface`、`--accent`、`--focus` 和 `--error` 等变量区分背景、主操作、焦点和错误。接入时将全局样式限定在认证页面，沿用产品品牌和已支持的主题。
+- 桌面采用双栏布局。视口宽度 ≤ 720 px 时改为单列并隐藏插图。界面支持减少动态效果、降低透明度和强制颜色模式。
+- 保留可见标签。邮箱、当前密码、新密码与验证码分别使用 `username`、`current-password`、`new-password` 和 `one-time-code` 自动填充提示。验证码按文本处理。
+- 如果要加入协议确认或敏感操作复核，请按[流程规范](references/flow-patterns.md)配置。原型里的政策内容仅是占位文案。
 
-## 文件结构
+### 接入真实身份服务
 
-- `SKILL.md`：技能指令与资源索引。
-- `references/visual-system.md`：布局、材质、设计变量及动效。
-- `references/flow-patterns.md`：状态、转换及示例文案。
-- `references/integration.md`：宿主适配接口及安全边界。
-- `references/review-checklist.md`：浏览器、交互及集成验证。
-- `assets/`：独立离线示例（HTML、CSS、JS）。
-- `README.en.md`：对应英文说明。
+[流程脚本](assets/preview.js) 中的 `states` 描述本地页面顺序。接入时让现有 SDK 或服务端返回的结果决定下一步。
 
-## 验证
+| 环节 | 界面职责 | 身份服务职责 |
+| --- | --- | --- |
+| 发起登录或注册 | 标记请求进行中，防止重复提交，保留返回入口 | 校验身份标识及注册策略，返回当前允许的方式 |
+| 邮箱或动态验证码 | 允许粘贴，提示失效和重发状态 | 绑定用途与会话，校验有效期、尝试次数和一次性使用 |
+| 通行密钥或外部登录 | 分别处理取消、失败、重试与替代方法 | 发起并核验真实凭证流程或回调，确认最终会话 |
+| 找回账户或敏感操作 | 说明本次操作与后果，提供取消路径 | 核实恢复凭据或近期认证证明，按权限完成操作 |
 
-安装 Node.js 后，可运行 `node --check assets/preview.js` 检查 JavaScript 语法。使用桌面和移动尺寸打开示例，以键盘导航，测试密码不匹配、关闭弹窗、切换验证方式及减少动效。服务器回调、授权和多因素验证须在使用该技能的应用自己的集成测试中验证。本技能不提供无障碍、安全或法律合规认证。
+## 验收
+
+安装 Node.js 后可运行 `node --check assets/preview.js` 检查语法。随后只用键盘完成注册和返回，测试 Esc 关闭弹窗、密码显示切换、验证码粘贴、窄屏及 200% 缩放。真实应用还需覆盖超时、重复提交、回调失败和会话过期。界面走通只能验证展示与交互。
+
+## 在编程助手中使用
+
+[技能入口](SKILL.md) 位于仓库根目录。将 `SKILL.md`、`assets/` 和 `references/` 一起复制到目标项目的 `.agents/skills/auth-interface-design/`。如需跨项目使用，可安装到 `~/.agents/skills/`。下面的示例可直接用于 Codex。
+
+> $auth-interface-design 保留现有登录 SDK，梳理密码恢复和替代验证方式，为网络超时、用户取消和验证码失效补充界面与键盘验收步骤。
 
 ## 许可证
 
-MIT。版权所有 © 2026 auraliushale-rgb。详见 [LICENSE](LICENSE)。
+[MIT](LICENSE)。版权所有 © 2026 auraliushale-rgb。

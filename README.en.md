@@ -1,47 +1,62 @@
 # Auth Interface Design
 
-[简体中文](README.md) · English
+[简体中文](README.md) · **English**
 
-Design responsive sign-in, registration, verification and account recovery journeys with practical state maps, accessibility guidance and an offline HTML/CSS/JavaScript preview. This is a UI reference, not an authentication service.
+A design guide and offline prototype for sign-in, registration, additional verification and account recovery. Walk through each step to review back navigation, validation errors, alternate methods and keyboard focus before connecting an identity provider.
 
-## Features
+[Prototype](assets/index.html) · [Visual system](references/visual-system.md) · [Flow patterns](references/flow-patterns.md) · [Integration contract](references/integration.md) · [Review checklist](references/review-checklist.md)
 
-- Desktop split composition and mobile-first adaptation, consistent card geometry, accessible glass-like surfaces with solid fallback, responsive spacing and subtle transitions.
-- Staged email/password login and registration, email verification, password recovery, authenticator codes, passkeys, approved external sign-in, consent, and sensitive-operation verification.
-- Persistent labels, keyboard navigation, native dialogs, clear errors and loading states, paste/autofill-friendly codes, reduced motion, transparency fallback, zoom, and narrow-screen guidance.
-- Integration boundaries for the host's existing identity SDK/API, rather than a second or replacement authentication system.
+> **Visual preview only.** Use fictional addresses, passwords and codes. The demo sends no messages, requests no device credentials, creates no accounts and issues no sessions. Never deploy the preview as a sign-in page.
 
-## Install and use
+## Open the prototype
 
-Clone https://github.com/auraliushale-rgb/auth-interface-design or download the ZIP from GitHub. Put the repository contents in a folder named `auth-interface-design` under your agent's supported skills directory, so the agent reads `auth-interface-design/SKILL.md`. Some platforms instead support importing that folder directly. Follow your own platform's installation guidance.
+```sh
+git clone https://github.com/matin-lauds/auth-interface-design.git
+cd auth-interface-design
+```
 
-Ask your agent, for example:
+Open `assets/index.html` in a modern browser. All resources live in [assets/](assets/). No server or dependency installation is required.
 
-> Use auth-interface-design to improve our sign-in, registration and verification screens. Inspect existing design tokens, identity-provider capabilities and session contract. Keep the brand and backend unchanged, add responsive layouts and accessible loading/error states, then verify the real supported flows.
+| Flow | Try this | Expected behavior |
+| --- | --- | --- |
+| Sign-in | Enter `demo@example.test` → Continue → enter a fictional password → Sign in | Additional verification accepts a six-digit text value, including pasted codes with leading zeros. |
+| Registration | Create account → enter different passwords → Preview verification | An error appears and focus moves to confirmation. Matching values lead to Verify email. |
+| Recovery | Enter password → Forgot password? → Preview code step → Preview reset | A sample code leads to a new password and confirmation. Cancel returns to sign-in. |
+| Passkey | Other methods → Preview passkey → Preview prompt | A dialog explains the simulated prompt. Close it to try another method. |
+| External provider | Continue with provider → Preview callback | A simulated callback reaches completion without leaving the page. |
 
-Read `SKILL.md` for the workflow; the references are opened as needed.
+The registration screen includes a placeholder policy dialog. **Resend code (preview)** displays a status message. **Preview finished** ends the demonstration. [preview.js](assets/preview.js) resets the form and rebuilds its fields between steps.
 
-## Preview
+## Adapt the design
 
-Open `assets/index.html` in a modern browser. No build step, server, dependencies or network access are needed. The fictional preview demonstrates a progressive form, provider/verification choices, a native dialog, password visibility and error feedback. Type fictional sample values only. It sends no requests, saves nothing and cannot produce an authenticated session. The visual "completion" is not actual login. Never publish this preview as a working authentication page.
+### Presentation and inputs
 
-The CSS is a light-theme example, not a mandate: replace tokens, labels, provider marks, policies and art with the host's own; support dark theme only when the host already does. Use the host's real SDK and security controls for every actual action.
+- Map [auth.css](assets/auth.css) variables such as `--canvas`, `--surface`, `--accent`, `--focus` and `--error` to the host palette. Scope global rules to the authentication surface and retain supported themes.
+- At 720 px and below, the two-column layout stacks and the illustration disappears. Review reduced motion, reduced transparency and forced colors.
+- Keep labels visible. The email, password, new password and code fields use `username`, `current-password`, `new-password` and `one-time-code` autocomplete hints. Treat codes as text.
+- Consult [flow patterns](references/flow-patterns.md) for consent and sensitive-action verification. Replace all policy placeholders with the host’s approved content and controls.
 
-## Files
+### Connect the identity service
 
-- `SKILL.md` — instructions and resource map.
-- `references/visual-system.md` — layout, surfaces, tokens, motion.
-- `references/flow-patterns.md` — states, transitions, and example wording.
-- `references/integration.md` — host adapter contracts and security boundaries.
-- `references/review-checklist.md` — browser, interaction and integration verification.
-- `assets/` — standalone offline example (HTML, CSS, JS).
-- `README.md` — primary Simplified Chinese guide.
-- `README.zh-CN.md` — equivalent Simplified Chinese guide.
+The `states` object in [preview.js](assets/preview.js) controls the local sequence. In an application, let the existing SDK or server response determine the next step.
 
-## Validation
+| Stage | Interface | Identity service |
+| --- | --- | --- |
+| Start sign-in or registration | Show progress, prevent duplicate submissions and offer a way back | Evaluate the identifier and enrollment policy, then return available methods |
+| Email or authenticator code | Support paste, expiry feedback and resend status | Bind the challenge to its purpose and session, enforce expiry, attempt limits and single use |
+| Passkey or external sign-in | Separate cancellation, errors, retries and alternatives | Initiate and verify the real ceremony or callback and confirm session state |
+| Recovery or sensitive action | Explain consequences and allow cancellation | Verify recovery or recent authentication and authorize the operation |
 
-Check the JavaScript syntax with `node --check assets/preview.js` if Node.js is installed. Open the preview at desktop and mobile widths, keyboard navigate, test password mismatch, dialog dismissal, alternate methods and reduced motion. Test server callbacks, authorization and MFA in the consuming application's own integration suite. This skill does not certify accessibility, security or legal compliance.
+## Verification
+
+With Node.js installed, run `node --check assets/preview.js`. Complete registration and back navigation by keyboard. Test Esc, password visibility, code paste, narrow screens and 200% zoom. Integration tests should separately cover timeouts, duplicate requests, failed callbacks and expired sessions.
+
+## Use with a coding agent
+
+The [skill entry point](SKILL.md) is at the repository root. Copy `SKILL.md`, `assets/` and `references/` together into `.agents/skills/auth-interface-design/` in the target project. For user-wide installation, use `~/.agents/skills/`. Try this request in Codex.
+
+> $auth-interface-design Keep the existing identity SDK. Review recovery and alternate methods. Define UI states and keyboard checks for timeouts, cancellation and expired codes.
 
 ## License
 
-MIT. Copyright © 2026 auraliushale-rgb. See [LICENSE](LICENSE).
+[MIT](LICENSE). Copyright © 2026 auraliushale-rgb.
