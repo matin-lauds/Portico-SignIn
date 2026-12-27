@@ -9,7 +9,7 @@ This offline prototype covers sign-in, registration, additional verification, an
 ## Open the prototype
 
 ```sh
-git clone https://github.com/matin-lauds/auth-interface-design.git
+git clone https://github.com/matin-lauds/Portico-SignIn.git auth-interface-design
 cd auth-interface-design
 ```
 
