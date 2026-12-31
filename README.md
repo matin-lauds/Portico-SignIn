@@ -85,6 +85,20 @@ The `states` object in [preview.js](portico-signin/assets/preview.js) controls t
 
 With Node.js installed, run `node --check portico-signin/assets/preview.js`. Complete registration and back navigation by keyboard. Test Esc, password visibility, code paste, narrow screens and 200% zoom. Integration tests should separately cover timeouts, duplicate requests, failed callbacks and expired sessions.
 
+## GitHub Packages
+
+For projects that use npm, [configure GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-to-github-packages) with `read:packages`. Add this scope to your project’s `.npmrc` and keep credentials in your user configuration.
+
+~~~ini
+@matin-lauds:registry=https://npm.pkg.github.com
+~~~
+
+~~~sh
+npm install @matin-lauds/portico-signin
+~~~
+
+To install the skill manually, copy `node_modules/@matin-lauds/portico-signin/portico-signin/` into your agent’s skills directory. You can also [download a release ZIP](https://github.com/matin-lauds/Portico-SignIn/releases) without registry credentials.
+
 ## License
 
 [Noncommercial License 1.0](LICENSE) · Copyright © 2026 Amireux ([@matin-lauds](https://github.com/matin-lauds)).
