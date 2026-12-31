@@ -6,6 +6,10 @@ Use the host's logo, color, icon set and type scale. A desktop shell can use a t
 
 On narrow widths, stack or hide the decorative region, preserve title and brand, show email and organization-approved providers directly. A mobile welcome screen followed by an email screen is optional; provide an unambiguous back action, retain entered non-secret identifier only as needed, support orientation changes and virtual keyboards, respect safe areas. No nested scroll traps or viewport-height clipping. Dialog max height must account for short viewports and scroll the body.
 
+## Typography
+
+Load [fonts/tinos.css](../assets/fonts/tinos.css) before [auth.css](../assets/auth.css). The preview uses `"Times New Roman", "Skill Tinos", "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif`. Only the Latin Tinos files ship with the sample. Regular is 400 and bold covers 600 and 700. Keep body copy at 1rem/1.4, field labels at .9375rem, buttons at 600 and form headings at 1.375rem/1.2 bold. The introduction scales from 2.25rem to 3rem, falling to 1.55rem on mobile. Check fallback rendering and 200% zoom. Scope overrides to `.auth-preview` and keep password managers usable.
+
 ## Material and tokens
 
 Map tokens locally rather than globally: background, surface-solid, surface-translucent, text, muted, line, accent, error, focus, radius, shadow, gap, control-height. Start with opaque readable surfaces. Enable bounded backdrop blur only where supported, with subtle rim and shadow; don't blur text or stack nested filters. Glass is an optional visual surface, not a design requirement. Maintain contrast under the worst background, including at fallbacks and reduced transparency; use a strong accent for focus, not opacity alone.

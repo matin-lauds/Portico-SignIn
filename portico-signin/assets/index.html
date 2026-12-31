@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portico Sign-In · Offline preview</title>
+<link rel="stylesheet" href="fonts/tinos.css">
+<link rel="stylesheet" href="auth.css">
+<script defer src="preview.js"></script>
+</head>
+<body class="auth-preview">
+<header class="top"><span class="brand">Portico</span><span class="demo">Offline preview</span></header>
+<main class="stage">
+<section class="editorial" aria-labelledby="intro">
+<h1 id="intro">Northfield <br>College</h1>
+<p>Academic planning workspace</p>
+<svg class="signature" viewBox="0 0 340 148" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M49 100Q61 51 65 30M38 50C48 12 128 12 101 46Q84 68 58 65M123 63C101 51 89 106 111 97S134 51 122 66Q125 81 146 62L137 96Q160 39 174 64M182 61L224 55M206 29C197 57 173 121 213 87L226 65Q211 119 241 84M230 43l2-3M266 66C255 41 221 110 260 95L277 81M302 62C281 48 264 107 289 96Q306 87 301 64Q302 78 316 70"/>
+  <path d="M53 122Q188 103 304 119M73 130Q151 115 252 119M27 17v14m-7-7h14m265 7v12m-6-6h12" stroke-width="1.7"/>
+</svg>
+</section>
+<section class="card" aria-labelledby="step-title">
+<h2 id="step-title" tabindex="-1">Sign in</h2><p id="step-help">Enter a fictional email address to continue.</p>
+<div id="modes" role="group" aria-label="Account access" hidden>
+<button type="button" id="sign-in">Sign in</button>
+<button type="button" id="sign-up">Create account</button>
+</div>
+<noscript>Enable JavaScript to explore the offline preview.</noscript>
+<form id="form" aria-describedby="step-help">
+<div id="fields"></div>
+<p id="error" class="error" role="alert" hidden></p>
+<button id="primary" class="primary" type="submit" disabled>Continue</button>
+</form>
+<div id="alternate" class="alternate"></div>
+<p id="status" role="status" aria-live="polite" class="status"></p>
+</section>
+</main>
+<footer>This offline demonstration uses fictional accounts. Never enter real credentials. No data is sent to an identity service.</footer>
+<dialog id="panel" aria-labelledby="panel-title">
+<h2 id="panel-title">Example dialog</h2>
+<p id="panel-copy"></p>
+<form method="dialog"><button class="primary" autofocus>Close</button></form>
+</dialog>
+</body>
+</html>

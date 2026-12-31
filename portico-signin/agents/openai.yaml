@@ -1,0 +1,4 @@
+interface:
+  display_name: "Portico Sign-In"
+  short_description: "Design accessible sign-in and recovery screens"
+  default_prompt: "Use $portico-signin to review our sign-in and recovery forms for keyboard access, cancellation and expired codes."
